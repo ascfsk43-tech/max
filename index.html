@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سويت لاونج | مخبز كيك وحلويات فاخر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        choco: {
+                            950: '#0d0907',
+                            900: '#160f0c',
+                            800: '#241812',
+                            700: '#38251b',
+                        },
+                        gold: {
+                            300: '#f5d78e',
+                            400: '#e5be63',
+                            500: '#d4a338',
+                            600: '#b08222',
+                        },
+                        caramel: {
+                            400: '#d98a4e',
+                            500: '#ba6d34',
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 25px rgba(212, 163, 56, 0.22)',
+                        'card-dark': '0 12px 30px rgba(0, 0, 0, 0.55)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0d0907;
+            color: #f5f5f4;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #160f0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38251b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a338;
+        }
+        .hero-bg {
+            background:
+                radial-gradient(circle at 80% 25%, rgba(212, 163, 56, 0.16), transparent 45%),
+                radial-gradient(circle at 20% 80%, rgba(186, 109, 52, 0.14), transparent 50%),
+                linear-gradient(135deg, #0d0907 0%, #1b110c 55%, #0d0907 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500 selection:text-choco-950">
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-choco-950/90 backdrop-blur-md border-b border-gold-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-3 shrink-0 group">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold-400 via-gold-500 to-caramel-500 text-choco-950 flex items-center justify-center font-black text-xl shadow-gold-glow group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-cake-candles"></i>
+                </div>
+                <div>
+                    <div class="text-lg sm:text-xl font-black tracking-wide text-white flex items-center gap-1.5">
+                        <span>سويت لاونج</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30 font-bold">OMR</span>
+                    </div>
+                    <p class="text-[11px] text-stone-400 hidden sm:block">كيك وحلويات تُحضّر بحب</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-stone-300">
+                <a href="#hero" class="hover:text-gold-400 transition-colors">الرئيسية</a>
+                <a href="#products-section" class="hover:text-gold-400 transition-colors">المتجر</a>
+                <a href="#rules-section" class="hover:text-gold-400 transition-colors">قوانين التسليم</a>
+                <a href="#team-section" class="hover:text-gold-400 transition-colors">الفريق</a>
+                <a href="#payment-info-section" class="hover:text-gold-400 transition-colors">بنك مسقط</a>
+            </nav>
+
+            <!-- Actions: Cart + Admin -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <button type="button" onclick="openCartModal()" class="relative px-3.5 py-2.5 rounded-xl bg-choco-800 hover:bg-choco-700 text-stone-100 border border-gold-500/20 flex items-center gap-2 text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                    <i class="fa-solid fa-bag-shopping text-gold-400"></i>
+                    <span class="hidden sm:inline">السلة</span>
+                    <span id="cart-count-badge" class="px-2 py-0.5 rounded-full bg-gold-500 text-choco-950 text-xs font-black">0</span>
+                </button>
+
+                <button type="button" id="admin-nav-btn" onclick="openAdminModal()" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-caramel-500 hover:from-gold-400 hover:to-caramel-400 text-choco-950 flex items-center gap-2 text-xs sm:text-sm font-extrabold shadow-gold-glow transition-all cursor-pointer">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>لوحة الإدارة</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-bg border-b border-gold-500/10 py-12 sm:py-16 lg:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-300 text-xs sm:text-sm font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>توصيل داخل سلطنة عمان • الدفع بالريال العماني (ر.ع)</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight text-white">
+                        فخامة الكيك والحلويات
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-l from-gold-300 via-gold-400 to-caramel-400 mt-1">
+                            بمذاق لا يُنسى في كل مناسبة
+                        </span>
+                    </h1>
+
+                    <p class="text-stone-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        نُبدع في تحضير أشهى الكيكات الطازجة، التشيز كيك، والبوكسات الفاخرة بمكونات مختارة بعناية. اطلب بسهولة، حوّل عبر بنك مسقط، وتواصل معنا مباشرة عبر الواتساب.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+                        <a href="#products-section" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-gold-500 to-caramel-500 hover:from-gold-400 hover:to-caramel-400 text-choco-950 font-black text-sm sm:text-base shadow-gold-glow flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-cookie-bite"></i>
+                            <span>تصفح المنتجات</span>
+                        </a>
+                        <a href="https://wa.me/96893805377" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl bg-choco-800 hover:bg-choco-700 text-emerald-400 border border-emerald-500/30 font-extrabold text-sm sm:text-base flex items-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>واتساب: 93805377</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Highlights -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 max-w-xl mx-auto lg:mx-0">
+                        <div class="p-3.5 rounded-2xl bg-choco-900/90 border border-gold-500/15 text-center">
+                            <div class="text-gold-400 font-black text-base sm:text-lg">ر.ع / OMR</div>
+                            <div class="text-[11px] sm:text-xs text-stone-400 mt-0.5">تسعير بالريال العماني</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-choco-900/90 border border-gold-500/15 text-center">
+                            <div class="text-gold-400 font-black text-base sm:text-lg">بنك مسقط</div>
+                            <div class="text-[11px] sm:text-xs text-stone-400 mt-0.5">تحويل بنكي مباشر</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-choco-900/90 border border-gold-500/15 text-center">
+                            <div class="text-rose-400 font-black text-base sm:text-lg">بدون ترجيع</div>
+                            <div class="text-[11px] sm:text-xs text-stone-400 mt-0.5">والأكواد مقفلة الآن</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-choco-900 border border-gold-500/25 p-4 sm:p-5 shadow-card-dark">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-choco-800">
+                            <img
+                                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80"
+                                alt="كيكة الشوكولاتة الملكية"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x600/241812/e5be63?text=Sweet+Lounge+Cake';"
+                                class="w-full h-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-choco-950/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-3 right-3 left-3 flex items-end justify-between gap-2">
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded-lg bg-gold-500 text-choco-950 text-[11px] font-black mb-1">الأكثر طلباً</span>
+                                    <h2 class="text-white font-black text-base sm:text-lg">كيكة الشوكولاتة الملكية</h2>
+                                </div>
+                                <div class="px-3 py-1.5 rounded-xl bg-choco-950/90 border border-gold-500/30 text-gold-300 font-black text-sm">
+                                    14.500 ر.ع
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Store Section -->
+        <section id="products-section" class="py-14 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-extrabold text-gold-400 uppercase tracking-wider">قائمة الحلويات والكيك</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">منتجاتنا المميزة</h2>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div id="category-filters" class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-category="الكل" onclick="filterByCategory('الكل')" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gold-500 text-choco-950 transition-all cursor-pointer">الكل</button>
+                    <button type="button" data-category="كيك المناسبات" onclick="filterByCategory('كيك المناسبات')" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-choco-800 text-stone-300 hover:bg-choco-700 border border-gold-500/15 transition-all cursor-pointer">كيك المناسبات</button>
+                    <button type="button" data-category="تشيز كيك" onclick="filterByCategory('تشيز كيك')" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-choco-800 text-stone-300 hover:bg-choco-700 border border-gold-500/15 transition-all cursor-pointer">تشيز كيك</button>
+                    <button type="button" data-category="بوكسات" onclick="filterByCategory('بوكسات')" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-choco-800 text-stone-300 hover:bg-choco-700 border border-gold-500/15 transition-all cursor-pointer">بوكسات</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- Delivery Rules & Policies Section -->
+        <section id="rules-section" class="py-14 bg-choco-900/60 border-y border-gold-500/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-extrabold text-gold-400">الشفافية والوضوح</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">قوانين التسليم والسياسات</h2>
+                    <p class="text-stone-400 text-sm sm:text-base mt-2">يرجى قراءة القوانين التالية بعناية قبل إتمام طلبك لضمان تجربة سلسة.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Rule 1: No Returns -->
+                    <div class="p-6 rounded-3xl bg-choco-900 border border-rose-500/30 shadow-card-dark space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-ban"></i>
+                        </div>
+                        <h3 class="text-lg font-black text-white">مافي ترجيع نهائياً</h3>
+                        <p class="text-stone-300 text-sm leading-relaxed">
+                            نظراً لأن جميع الكيكات والحلويات تُحضّر طازجة حسب الطلب، <span class="text-rose-400 font-bold">لا يوجد ترجيع أو استبدال</span> بعد تأكيد الطلب أو استلامه.
+                        </p>
+                    </div>
+
+                    <!-- Rule 2: Codes Locked -->
+                    <div class="p-6 rounded-3xl bg-choco-900 border border-amber-500/30 shadow-card-dark space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 class="text-lg font-black text-white">الأكواد مقفلة الآن</h3>
+                        <p class="text-stone-300 text-sm leading-relaxed">
+                            ننوّه بأن استخدام أكواد الخصم والكوبونات <span class="text-amber-400 font-bold">مقفلة الآن</span> ولا يمكن تفعيل أي أكواد في الوقت الحالي.
+                        </p>
+                    </div>
+
+                    <!-- Rule 3: Delivery & Confirmation -->
+                    <div class="p-6 rounded-3xl bg-choco-900 border border-gold-500/25 shadow-card-dark space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h3 class="text-lg font-black text-white">التأكيد والتسليم</h3>
+                        <p class="text-stone-300 text-sm leading-relaxed">
+                            يتم اعتماد الطلب بعد التحويل عبر <span class="text-gold-300 font-bold">بنك مسقط</span> وإرسال الفاتورة والتفاصيل عبر الواتساب إلى الرقم <span class="text-emerald-400 font-bold">93805377</span> مع تحديد الموقع بدقة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team & Bank Muscat Info Section -->
+        <section id="team-section" class="py-14 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Team Card -->
+                <div class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-choco-900 border border-gold-500/25 shadow-card-dark flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold text-gold-400">إدارة المتجر</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1 mb-6">فريق العمل</h2>
+
+                        <div class="p-5 rounded-2xl bg-choco-800/80 border border-gold-500/30 flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-caramel-500 text-choco-950 flex items-center justify-center text-2xl font-black shrink-0 shadow-gold-glow">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="text-xl font-black text-white">آية</h3>
+                                    <span class="px-3 py-0.5 rounded-full bg-gold-500 text-choco-950 text-xs font-black">مالك</span>
+                                </div>
+                                <p class="text-stone-300 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                                    المشرفة والمالكة لمخبز سويت لاونج، مسؤولة عن جودة المنتجات وتنسيق الطلبات وإدارة المتجر.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-gold-500/10 flex items-center justify-between text-xs text-stone-400">
+                        <span>تواصل مباشر عبر واتساب:</span>
+                        <a href="https://wa.me/96893805377" target="_blank" rel="noopener noreferrer" class="text-emerald-400 font-bold hover:underline flex items-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>93805377</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bank Muscat Section -->
+                <div id="payment-info-section" class="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-choco-900 via-choco-800 to-choco-900 border border-gold-500/30 shadow-card-dark flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 text-xs font-extrabold">طريقة الدفع المعتمدة</span>
+                            <i class="fa-solid fa-building-columns text-gold-400 text-xl"></i>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white">الدفع عبر بنك مسقط</h2>
+                        <p class="text-stone-300 text-sm mt-2 leading-relaxed">
+                            عند إتمام طلبك، يمكنك التحويل مباشرة عبر <span class="text-gold-300 font-bold">بنك مسقط</span> بالريال العماني (ر.ع)، ثم إرسال إيصال التحويل وتفاصيل الطلب على رقم الواتساب <span class="text-emerald-400 font-black">93805377</span>.
+                        </p>
+
+                        <div class="mt-5 p-4 rounded-2xl bg-choco-950/80 border border-gold-500/20 space-y-2">
+                            <div class="text-xs text-stone-400">اسم المستفيد في بنك مسقط</div>
+                            <div id="display-bank-name" class="text-base sm:text-lg font-black text-gold-300">آية - مخبز سويت لاونج</div>
+                            <div class="text-xs text-stone-400 pt-1">رقم الواتساب لتأكيد التحويل وإرسال الإيصال</div>
+                            <div class="text-base font-black text-emerald-400">93805377 (968+)</div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="openCartModal()" class="mt-6 w-full py-3.5 rounded-2xl bg-gold-500 hover:bg-gold-400 text-choco-950 font-black text-sm transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>الانتقال إلى السلة وإتمام الطلب</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-choco-950 border-t border-gold-500/15 py-8 text-center text-xs sm:text-sm text-stone-400">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="font-bold text-stone-200">سويت لاونج • جميع الحقوق محفوظة</div>
+            <div>مافي ترجيع • الأكواد مقفلة الآن • الدفع بالريال العماني (بنك مسقط)</div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-choco-900 border border-gold-500/30 rounded-3xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-card-dark">
+            <div class="p-5 border-b border-gold-500/15 flex items-center justify-between">
+                <h3 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-gold-400"></i>
+                    <span>سلة المشتريات</span>
+                </h3>
+                <button type="button" onclick="closeCartModal()" class="w-9 h-9 rounded-xl bg-choco-800 hover:bg-choco-700 text-stone-300 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cart-items-container" class="p-5 overflow-y-auto flex-1 space-y-3"></div>
+
+            <div class="p-5 border-t border-gold-500/15 bg-choco-950/60 space-y-4">
+                <!-- Locked Promo Code Notice -->
+                <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-2 text-xs">
+                    <span class="text-amber-300 font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>الأكواد مقفلة الآن</span>
+                    </span>
+                    <span class="text-stone-400">لا يمكن إدخال كود خصم حالياً</span>
+                </div>
+
+                <div class="flex items-center justify-between text-base sm:text-lg font-black">
+                    <span class="text-stone-300">الإجمالي بالريال العماني:</span>
+                    <span id="cart-total-price" class="text-gold-400">0.000 ر.ع</span>
+                </div>
+
+                <button type="button" onclick="openCheckoutModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-gold-500 to-caramel-500 hover:from-gold-400 hover:to-caramel-400 text-choco-950 font-black text-sm sm:text-base shadow-gold-glow transition-all cursor-pointer">
+                    إتمام الطلب والدفع (بنك مسقط)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-choco-900 border border-gold-500/30 rounded-3xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-card-dark">
+            <div class="p-5 border-b border-gold-500/15 flex items-center justify-between">
+                <h3 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-building-columns text-gold-400"></i>
+                    <span>إتمام الطلب • بنك مسقط</span>
+                </h3>
+                <button type="button" onclick="closeCheckoutModal()" class="w-9 h-9 rounded-xl bg-choco-800 hover:bg-choco-700 text-stone-300 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 text-sm">
+                <!-- Bank Muscat Box -->
+                <div class="p-4 rounded-2xl bg-choco-800/90 border border-gold-500/30 space-y-1.5">
+                    <div class="text-xs font-extrabold text-gold-400">الدفع عبر بنك مسقط</div>
+                    <div class="text-white font-bold">اسم الحساب: <span id="checkout-bank-name" class="text-gold-300">آية - مخبز سويت لاونج</span></div>
+                    <div class="text-stone-300 text-xs">رقم الواتساب لإرسال تفاصيل الطلب والإيصال: <span class="text-emerald-400 font-black text-sm">93805377</span></div>
+                    <div class="text-[11px] text-rose-300 font-semibold pt-1">تنويه: مافي ترجيع بعد تأكيد الطلب • الأكواد مقفلة الآن.</div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-stone-300 mb-1.5">الاسم الكامل *</label>
+                    <input type="text" id="customer-name" placeholder="اكتب اسمك هنا" class="w-full px-4 py-2.5 rounded-xl bg-choco-950 border border-gold-500/20 text-white focus:outline-none focus:border-gold-400">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-stone-300 mb-1.5">الولاية / المنطقة في سلطنة عمان *</label>
+                    <input type="text" id="customer-address" placeholder="مثال: مسقط - الخوير" class="w-full px-4 py-2.5 rounded-xl bg-choco-950 border border-gold-500/20 text-white focus:outline-none focus:border-gold-400">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-stone-300 mb-1.5">ملاحظات إضافية (اختياري)</label>
+                    <textarea id="customer-notes" rows="2" placeholder="أي ملاحظات على الكيك أو وقت التوصيل..." class="w-full px-4 py-2.5 rounded-xl bg-choco-950 border border-gold-500/20 text-white focus:outline-none focus:border-gold-400"></textarea>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-choco-950 border border-gold-500/15 flex items-center justify-between font-black">
+                    <span class="text-stone-300">المبلغ المطلوب تحويله:</span>
+                    <span id="checkout-total-price" class="text-gold-400 text-base">0.000 ر.ع</span>
+                </div>
+
+                <button type="button" onclick="confirmOrderAndPrepareWhatsApp()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-choco-950 font-black text-sm sm:text-base flex items-center justify-center gap-2 transition-all cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>تأكيد الطلب وإرسال للواتساب (93805377)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-choco-900 border border-gold-500/30 rounded-3xl w-full max-w-md p-6 space-y-4 shadow-card-dark">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-gold-400"></i>
+                    <span>تسجيل دخول لوحة الإدارة</span>
+                </h3>
+                <button type="button" onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-xl bg-choco-800 hover:bg-choco-700 text-stone-300 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-stone-400">أدخل كلمة المرور الخاصة بالإدارة للتحكم في المنتجات والصور والأسعار.</p>
+
+            <div>
+                <label class="block text-xs font-bold text-stone-300 mb-1.5">كلمة المرور</label>
+                <div class="relative">
+                    <input type="password" id="admin-password-input" onkeydown="if(event.key==='Enter') verifyAdminLogin()" placeholder="أدخل كلمة المرور" class="w-full px-4 py-2.5 pl-11 rounded-xl bg-choco-950 border border-gold-500/25 text-white focus:outline-none focus:border-gold-400">
+                    <button type="button" onclick="togglePasswordVisibility()" class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-gold-400 cursor-pointer">
+                        <i id="password-eye-icon" class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+                <p id="admin-login-error" class="hidden text-xs text-rose-400 font-bold mt-2">كلمة المرور غير صحيحة، حاول مرة أخرى.</p>
+            </div>
+
+            <button type="button" onclick="verifyAdminLogin()" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-500 to-caramel-500 hover:from-gold-400 hover:to-caramel-400 text-choco-950 font-black text-sm cursor-pointer">
+                دخول إلى لوحة الإدارة
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-5">
+        <div class="bg-choco-900 border border-gold-500/30 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-card-dark">
+            <div class="p-4 sm:p-5 border-b border-gold-500/15 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/30 text-gold-400 flex items-center justify-center">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-xl font-black text-white">لوحة إدارة المتجر</h3>
+                        <p class="text-[11px] text-stone-400">إضافة وتعديل وحذف المنتجات بالريال العماني (ر.ع)</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="logoutAdmin()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold cursor-pointer">
+                        تسجيل خروج
+                    </button>
+                    <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-choco-800 hover:bg-choco-700 text-stone-300 flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-6">
+                <!-- Store Settings -->
+                <div class="p-4 rounded-2xl bg-choco-800/70 border border-gold-500/20 grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-300 mb-1">اسم الحساب في بنك مسقط</label>
+                        <input type="text" id="admin-bank-name" class="w-full px-3.5 py-2 rounded-xl bg-choco-950 border border-gold-500/20 text-white text-sm">
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                        <label class="flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-300 cursor-pointer">
+                            <input type="checkbox" id="admin-codes-locked" class="w-4 h-4 accent-gold-500">
+                            <span>الأكواد مقفلة الآن</span>
+                        </label>
+                        <button type="button" onclick="saveStoreSettings()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-choco-950 font-black text-xs sm:text-sm cursor-pointer">
+                            حفظ الإعدادات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add / Edit Product Form -->
+                <form id="product-form" onsubmit="handleProductSubmit(event)" class="p-4 sm:p-5 rounded-2xl bg-choco-950/80 border border-gold-500/20 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 id="product-form-title" class="text-sm sm:text-base font-black text-gold-300">إضافة منتج جديد</h4>
+                        <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs text-stone-400 hover:text-white cursor-pointer">إلغاء التعديل</button>
+                    </div>
+
+                    <input type="hidden" id="edit-product-id">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-stone-300 mb-1">اسم المنتج *</label>
+                            <input type="text" id="prod-name" required placeholder="مثال: كيكة الزعفران" class="w-full px-3.5 py-2 rounded-xl bg-choco-900 border border-gold-500/20 text-white text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-stone-300 mb-1">السعر بالريال العماني (ر.ع) *</label>
+                            <input type="number" step="0.001" min="0.100" id="prod-price" required placeholder="15.000" class="w-full px-3.5 py-2 rounded-xl bg-choco-900 border border-gold-500/20 text-white text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-stone-300 mb-1">التصنيف *</label>
+                            <select id="prod-category" class="w-full px-3.5 py-2 rounded-xl bg-choco-900 border border-gold-500/20 text-white text-sm">
+                                <option value="كيك المناسبات">كيك المناسبات</option>
+                                <option value="تشيز كيك">تشيز كيك</option>
+                                <option value="بوكسات">بوكسات</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-stone-300 mb-1">الوصف *</label>
+                        <textarea id="prod-desc" rows="2" required placeholder="اكتب وصفاً شهياً للمنتج..." class="w-full px-3.5 py-2 rounded-xl bg-choco-900 border border-gold-500/20 text-white text-sm"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                        <div>
+                            <label class="block text-xs font-bold text-stone-300 mb-1">رابط الصورة أو اختر صورة من جهازك</label>
+                            <input type="text" id="prod-image-url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-choco-900 border border-gold-500/20 text-white text-sm mb-2">
+                            <input type="file" id="prod-image-file" accept="image/*" onchange="handleImageUpload(event)" class="block w-full text-xs text-stone-300 file:mr-0 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-choco-950 hover:file:bg-gold-400 cursor-pointer">
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <img id="prod-image-preview" src="https://placehold.co/120x120/241812/e5be63?text=Cake" alt="معاينة الصورة" class="w-20 h-20 rounded-2xl object-cover border border-gold-500/25 bg-choco-900">
+                            <button type="submit" id="submit-product-btn" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-caramel-500 hover:from-gold-400 hover:to-caramel-400 text-choco-950 font-black text-sm cursor-pointer">
+                                حفظ المنتج
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Admin Product List -->
+                <div class="space-y-3">
+                    <h4 class="text-sm sm:text-base font-black text-white">المنتجات الحالية (<span id="admin-products-count">0</span>)</h4>
+                    <div id="admin-products-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PASSWORD = 'albalushii99551179';
+        const WHATSAPP_NUMBER = '96893805377';
+        const STORAGE_KEYS = {
+            PRODUCTS: 'sweet_lounge_products_omr_v1',
+            CART: 'sweet_lounge_cart_omr_v1',
+            SETTINGS: 'sweet_lounge_settings_omr_v1',
+            AUTH: 'sweet_lounge_admin_auth_v1'
+        };
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 'cake-1',
+                name: 'كيكة الشوكولاتة الملكية',
+                price: 14.500,
+                category: 'كيك المناسبات',
+                description: 'طبقات كيك شوكولاتة غنية مع جاناش الشوكولاتة البلجيكية الداكنة.',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'cake-2',
+                name: 'تشيز كيك الكراميل المملح',
+                price: 12.000,
+                category: 'تشيز كيك',
+                description: 'تشيز كيك كريمي ناعم مغطى بصوص الكراميل الذهبي ولمسة ملح خفيفة.',
+                image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'cake-3',
+                name: 'كيكة التوت والكريمة',
+                price: 15.000,
+                category: 'كيك المناسبات',
+                description: 'إسفنجة فانيليا خفيفة مع كريمة مخفوقة وتوت طازج بنكهة متوازنة.',
+                image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'cake-4',
+                name: 'بوكس الضيافة الفاخر',
+                price: 18.000,
+                category: 'بوكسات',
+                description: 'تشكيلة مختارة من قطع الكيك والحلويات الفاخرة مثالية للجمعات والمناسبات.',
+                image: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        let products = [];
+        let cart = [];
+        let storeSettings = {
+            bankName: 'آية - مخبز سويت لاونج',
+            codesLocked: true
+        };
+        let activeCategory = 'الكل';
+        let isAdminAuthenticated = false;
+
+        function formatOMR(amount) {
+            const num = Number(amount) || 0;
+            return `${num.toFixed(3)} ر.ع`;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colorClass = type === 'error'
+                ? 'bg-rose-950/95 border-rose-500/40 text-rose-200'
+                : 'bg-choco-900/95 border-gold-500/40 text-gold-200';
+            toast.className = `px-4 py-3 rounded-2xl border shadow-card-dark text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${colorClass}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-rose-400' : 'fa-circle-check text-gold-400'}"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 250);
+            }, 2600);
+        }
+
+        function loadState() {
+            try {
+                const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+                products = savedProducts ? JSON.parse(savedProducts) : [...DEFAULT_PRODUCTS];
+                if (!Array.isArray(products) || products.length === 0) {
+                    products = [...DEFAULT_PRODUCTS];
+                }
+            } catch (e) {
+                products = [...DEFAULT_PRODUCTS];
+            }
+
+            try {
+                const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+                cart = savedCart ? JSON.parse(savedCart) : [];
+                if (!Array.isArray(cart)) cart = [];
+            } catch (e) {
+                cart = [];
+            }
+
+            try {
+                const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+                if (savedSettings) {
+                    storeSettings = { ...storeSettings, ...JSON.parse(savedSettings) };
+                }
+            } catch (e) {}
+
+            try {
+                isAdminAuthenticated = sessionStorage.getItem(STORAGE_KEYS.AUTH) === 'true';
+            } catch (e) {
+                isAdminAuthenticated = false;
+            }
+        }
+
+        function saveProducts() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+            } catch (e) {
+                showToast('تعذر حفظ المنتجات محلياً، جرّب صورة أصغر حجماً.', 'error');
+            }
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+            } catch (e) {}
+        }
+
+        function saveSettingsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(storeSettings));
+            } catch (e) {}
+        }
+
+        function applySettingsUI() {
+            const bankDisplay = document.getElementById('display-bank-name');
+            const checkoutBank = document.getElementById('checkout-bank-name');
+            if (bankDisplay) bankDisplay.textContent = storeSettings.bankName;
+            if (checkoutBank) checkoutBank.textContent = storeSettings.bankName;
+        }
+
+        function filterByCategory(category) {
+            activeCategory = category;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-category') === category;
+                btn.className = isSelected
+                    ? 'category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gold-500 text-choco-950 transition-all cursor-pointer'
+                    : 'category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-choco-800 text-stone-300 hover:bg-choco-700 border border-gold-500/15 transition-all cursor-pointer';
+            });
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            if (!grid) return;
+
+            const filtered = activeCategory === 'الكل'
+                ? products
+                : products.filter(p => p.category === activeCategory);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center rounded-3xl bg-choco-900 border border-gold-500/15 text-stone-400">
+                        لا توجد منتجات في هذا القسم حالياً.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => {
+                const safeImg = product.image || 'https://placehold.co/600x450/241812/e5be63?text=Cake';
+                return `
+                    <article class="rounded-3xl bg-choco-900 border border-gold-500/20 hover:border-gold-400/50 overflow-hidden shadow-card-dark flex flex-col transition-all group">
+                        <div class="relative aspect-[4/3] bg-choco-800 overflow-hidden">
+                            <img
+                                src="${safeImg}"
+                                alt="${product.name}"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/241812/e5be63?text=Sweet+Lounge';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            >
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-choco-950/85 border border-gold-500/25 text-gold-300 text-[11px] font-bold">
+                                ${product.category}
+                            </span>
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-base sm:text-lg font-black text-white">${product.name}</h3>
+                                    <span class="text-gold-400 font-black text-sm sm:text-base shrink-0">${formatOMR(product.price)}</span>
+                                </div>
+                                <p class="text-stone-400 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed">${product.description}</p>
+                            </div>
+
+                            <button type="button" onclick="addToCart('${product.id}')" class="w-full py-3 rounded-2xl bg-choco-800 hover:bg-gold-500 text-gold-300 hover:text-choco-950 border border-gold-500/30 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>إضافة إلى السلة</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: Number(product.price) || 0,
+                    image: product.image,
+                    qty: 1
+                });
+            }
+            saveCart();
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function getCartTotal() {
+            return cart.reduce((sum, item) => sum + ((Number(item.price) || 0) * item.qty), 0);
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-count-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            if (badge) badge.textContent = totalCount;
+
+            const totalPrice = getCartTotal();
+            if (totalEl) totalEl.textContent = formatOMR(totalPrice);
+
+            if (!container) return;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="py-10 text-center text-stone-400 space-y-2">
+                        <i class="fa-solid fa-bag-shopping text-3xl text-gold-500/40"></i>
+                        <p class="text-sm font-bold">سلة المشتريات فارغة حالياً</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="p-3.5 rounded-2xl bg-choco-800/80 border border-gold-500/15 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${item.image || 'https://placehold.co/100x100/241812/e5be63?text=Cake'}" alt="${item.name}" onerror="this.onerror=null;this.src='https://placehold.co/100x100/241812/e5be63?text=Cake';" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                        <div class="min-w-0">
+                            <h4 class="text-sm font-black text-white truncate">${item.name}</h4>
+                            <p class="text-xs text-gold-400 font-bold">${formatOMR(item.price)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-choco-950 text-white font-black text-xs cursor-pointer">-</button>
+                        <span class="text-xs font-black w-5 text-center">${item.qty}</span>
+                        <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-gold-500 text-choco-950 font-black text-xs cursor-pointer">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCartModal() {
+            updateCartUI();
+            const modal = document.getElementById('cart-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeCartModal() {
+            const modal = document.getElementById('cart-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة! أضف منتجاً أولاً.', 'error');
+                return;
+            }
+            closeCartModal();
+            const checkoutBank = document.getElementById('checkout-bank-name');
+            const checkoutTotal = document.getElementById('checkout-total-price');
+            if (checkoutBank) checkoutBank.textContent = storeSettings.bankName;
+            if (checkoutTotal) checkoutTotal.textContent = formatOMR(getCartTotal());
+
+            const modal = document.getElementById('checkout-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function confirmOrderAndPrepareWhatsApp() {
+            const nameInput = document.getElementById('customer-name');
+            const addressInput = document.getElementById('customer-address');
+            const notesInput = document.getElementById('customer-notes');
+
+            const name = nameInput ? nameInput.value.trim() : '';
+            const address = addressInput ? addressInput.value.trim() : '';
+            const notes = notesInput ? notesInput.value.trim() : '';
+
+            if (!name || !address) {
+                showToast('يرجى إدخال الاسم والعنوان لإتمام الطلب.', 'error');
+                return;
+            }
+
+            const lines = cart.map(item =>
+                `• ${item.name} (الكمية: ${item.qty}) - ${formatOMR(item.price * item.qty)}`
+            ).join('\n');
+
+            const totalFormatted = formatOMR(getCartTotal());
+            const message =
+`مرحباً مخبز سويت لاونج 🍰
+طلب جديد:
+الاسم: ${name}
+العنوان: ${address}
+طريقة الدفع: بنك مسقط (${storeSettings.bankName})
+
+المنتجات:
+${lines}
+
+الإجمالي: ${totalFormatted}
+${notes ? `ملاحظات: ${notes}` : ''}
+ملاحظة: مافي ترجيع بعد تأكيد الطلب.`;
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('تم تجهيز الطلب للواتساب على الرقم 93805377');
+        }
+
+        function openAdminModal() {
+            const loginModal = document.getElementById('admin-login-modal');
+            const adminModal = document.getElementById('admin-modal');
+            const err = document.getElementById('admin-login-error');
+            const input = document.getElementById('admin-password-input');
+
+            if (isAdminAuthenticated) {
+                if (loginModal) {
+                    loginModal.classList.add('hidden');
+                    loginModal.classList.remove('flex');
+                }
+                if (adminModal) {
+                    adminModal.classList.remove('hidden');
+                    adminModal.classList.add('flex');
+                }
+                const bankInput = document.getElementById('admin-bank-name');
+                const lockedCheck = document.getElementById('admin-codes-locked');
+                if (bankInput) bankInput.value = storeSettings.bankName;
+                if (lockedCheck) lockedCheck.checked = Boolean(storeSettings.codesLocked);
+                renderAdminProducts();
+                return;
+            }
+
+            if (err) err.classList.add('hidden');
+            if (input) input.value = '';
+            if (loginModal) {
+                loginModal.classList.remove('hidden');
+                loginModal.classList.add('flex');
+                setTimeout(() => {
+                    try { input && input.focus(); } catch (e) {}
+                }, 50);
+            }
+        }
+
+        function closeAdminLoginModal() {
+            const loginModal = document.getElementById('admin-login-modal');
+            if (loginModal) {
+                loginModal.classList.add('hidden');
+                loginModal.classList.remove('flex');
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('admin-password-input');
+            const icon = document.getElementById('password-eye-icon');
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (icon) icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                if (icon) icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        function verifyAdminLogin() {
+            const input = document.getElementById('admin-password-input');
+            const err = document.getElementById('admin-login-error');
+            const entered = input ? input.value.trim() : '';
+
+            if (entered === ADMIN_PASSWORD) {
+                isAdminAuthenticated = true;
+                try {
+                    sessionStorage.setItem(STORAGE_KEYS.AUTH, 'true');
+                } catch (e) {}
+                if (err) err.classList.add('hidden');
+                closeAdminLoginModal();
+                openAdminModal();
+                showToast('تم تسجيل الدخول إلى لوحة الإدارة');
+            } else {
+                if (err) err.classList.remove('hidden');
+                showToast('كلمة المرور غير صحيحة', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            try {
+                sessionStorage.removeItem(STORAGE_KEYS.AUTH);
+            } catch (e) {}
+            closeAdminModal();
+            showToast('تم تسجيل الخروج من لوحة الإدارة');
+        }
+
+        function closeAdminModal() {
+            const adminModal = document.getElementById('admin-modal');
+            if (adminModal) {
+                adminModal.classList.add('hidden');
+                adminModal.classList.remove('flex');
+            }
+        }
+
+        function saveStoreSettings() {
+            const bankInput = document.getElementById('admin-bank-name');
+            const lockedCheck = document.getElementById('admin-codes-locked');
+            if (bankInput && bankInput.value.trim()) {
+                storeSettings.bankName = bankInput.value.trim();
+            }
+            if (lockedCheck) {
+                storeSettings.codesLocked = lockedCheck.checked;
+            }
+            saveSettingsToStorage();
+            applySettingsUI();
+            showToast('تم حفظ إعدادات المتجر');
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const base64 = e.target.result;
+                const urlInput = document.getElementById('prod-image-url');
+                const preview = document.getElementById('prod-image-preview');
+                if (urlInput) urlInput.value = base64;
+                if (preview) preview.src = base64;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetProductForm() {
+            const form = document.getElementById('product-form');
+            const idInput = document.getElementById('edit-product-id');
+            const title = document.getElementById('product-form-title');
+            const cancelBtn = document.getElementById('cancel-edit-btn');
+            const preview = document.getElementById('prod-image-preview');
+
+            if (form) form.reset();
+            if (idInput) idInput.value = '';
+            if (title) title.textContent = 'إضافة منتج جديد';
+            if (cancelBtn) cancelBtn.classList.add('hidden');
+            if (preview) preview.src = 'https://placehold.co/120x120/241812/e5be63?text=Cake';
+        }
+
+        function editProduct(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+
+            document.getElementById('edit-product-id').value = prod.id;
+            document.getElementById('prod-name').value = prod.name;
+            document.getElementById('prod-price').value = prod.price;
+            document.getElementById('prod-category').value = prod.category;
+            document.getElementById('prod-desc').value = prod.description;
+            document.getElementById('prod-image-url').value = prod.image || '';
+            document.getElementById('prod-image-preview').src = prod.image || 'https://placehold.co/120x120/241812/e5be63?text=Cake';
+            document.getElementById('product-form-title').textContent = `تعديل المنتج: ${prod.name}`;
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            cart = cart.filter(c => c.id !== id);
+            saveProducts();
+            saveCart();
+            renderProducts();
+            renderAdminProducts();
+            updateCartUI();
+            showToast('تم حذف المنتج');
+        }
+
+        function handleProductSubmit(event) {
+            event.preventDefault();
+            const idInput = document.getElementById('edit-product-id').value;
+            const name = document.getElementById('prod-name').value.trim();
+            const price = parseFloat(document.getElementById('prod-price').value);
+            const category = document.getElementById('prod-category').value;
+            const description = document.getElementById('prod-desc').value.trim();
+            const urlVal = document.getElementById('prod-image-url').value.trim();
+            const image = urlVal || 'https://placehold.co/600x450/241812/e5be63?text=Sweet+Lounge';
+
+            if (!name || isNaN(price) || price <= 0 || !description) {
+                showToast('يرجى تعبئة جميع الحقول المطلوبة بشكل صحيح.', 'error');
+                return;
+            }
+
+            if (idInput) {
+                const idx = products.findIndex(p => p.id === idInput);
+                if (idx !== -1) {
+                    products[idx] = { ...products[idx], name, price, category, description, image };
+                    showToast('تم تحديث المنتج بنجاح');
+                }
+            } else {
+                products.unshift({
+                    id: `cake-${Date.now()}`,
+                    name,
+                    price,
+                    category,
+                    description,
+                    image
+                });
+                showToast('تمت إضافة المنتج الجديد');
+            }
+
+            saveProducts();
+            renderProducts();
+            renderAdminProducts();
+            resetProductForm();
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('admin-products-list');
+            const countEl = document.getElementById('admin-products-count');
+            if (countEl) countEl.textContent = products.length;
+            if (!list) return;
+
+            if (products.length === 0) {
+                list.innerHTML = `<div class="text-xs text-stone-400 p-4 rounded-xl bg-choco-950/60 text-center">لا توجد منتجات مضافة حالياً.</div>`;
+                return;
+            }
+
+            list.innerHTML = products.map(prod => `
+                <div class="p-3 rounded-2xl bg-choco-950/80 border border-gold-500/15 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${prod.image || 'https://placehold.co/100x100/241812/e5be63?text=Cake'}" alt="${prod.name}" onerror="this.onerror=null;this.src='https://placehold.co/100x100/241812/e5be63?text=Cake';" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                        <div class="min-w-0">
+                            <div class="text-sm font-black text-white truncate">${prod.name}</div>
+                            <div class="text-xs text-gold-400 font-bold">${formatOMR(prod.price)} • <span class="text-stone-400">${prod.category}</span></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="editProduct('${prod.id}')" class="px-3 py-1.5 rounded-xl bg-choco-800 hover:bg-choco-700 text-gold-300 text-xs font-bold cursor-pointer">تعديل</button>
+                        <button type="button" onclick="deleteProduct('${prod.id}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold cursor-pointer">حذف</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function init() {
+            loadState();
+            applySettingsUI();
+            renderProducts();
+            updateCartUI();
+
+            const urlInput = document.getElementById('prod-image-url');
+            const preview = document.getElementById('prod-image-preview');
+            if (urlInput && preview) {
+                urlInput.addEventListener('input', () => {
+                    preview.src = urlInput.value.trim() || 'https://placehold.co/120x120/241812/e5be63?text=Cake';
+                });
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
